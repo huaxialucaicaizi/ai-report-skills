@@ -6,7 +6,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 dist = root / "dist"
 dist.mkdir(exist_ok=True)
-for skill in sorted((root / "skills").iterdir()):
+dirs = sorted((root / "skills").iterdir()) + sorted(d for d in (root / "third_party").glob("*/*") if d.is_dir())
+for skill in dirs:
     if not (skill / "SKILL.md").exists():
         continue
     out = dist / f"{skill.name}.zip"
