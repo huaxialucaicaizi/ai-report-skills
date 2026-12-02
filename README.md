@@ -2,7 +2,9 @@
 
 **把一年的工作，做成一份讲得清、有亮点、抗得住追问的年终汇报。**
 
-这是一套给 Claude 用的中文 Skill（技能包），共 11 个，覆盖年终汇报从准备到上会的每一步：检查数据、写成果、提炼经验、讲差距、定明年目标、包装话术、做 PPT 和讲稿、模拟老板追问。不用会写代码，上传表格、说一句话就能用。
+这是一套中文 Agent Skill（技能包），共 11 个，覆盖年终汇报从准备到上会的每一步：检查数据、写成果、提炼经验、讲差距、定明年目标、包装话术、做 PPT 和讲稿、模拟老板追问。
+
+**通用格式，各个 AI agent 都能用。** 每个 skill 都是一个带 `SKILL.md` 的文件夹，遵循 [Agent Skills 开放标准](https://agentskills.io)。Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode、OpenClaw、Kimi Code CLI、Qwen Code、Trae、Qoder、Windsurf 等支持 Skill 的工具都能直接装；不支持 Skill 的聊天 AI，也可以把它转成一段提示词贴进去用（见[安装](#安装)）。
 
 ![改前：数据堆满一页；改后：一句话结论加一张图](examples/改后_一句话加一张图.png)
 
@@ -43,13 +45,16 @@
 
 ## 30 秒上手
 
-1. 下载 [`dist/`](dist/) 里的 ZIP，上传到 Claude（步骤见[安装](#安装)）。11 个都装上最省事，至少装 `report-flow`
-2. 把你的业绩表、OKR 或工作记录上传给 Claude
+1. 在终端运行下面这行，按提示选你用的 agent（需要先装好 [Node.js](https://nodejs.org)）：
+   ```bash
+   npx skills add huaxialucaicaizi/ai-report-skills
+   ```
+2. 打开你的 agent，把业绩表、OKR 或工作记录给它
 3. 说一句：
 
 > 这是我今年的业绩表和年初的 OKR，下周给部门负责人述职，讲 10 分钟、问答 5 分钟，帮我从头做一遍。
 
-Claude 会先问你几个问题（听众是谁、他最关心什么），然后一步步做完。
+agent 会先问你几个问题（听众是谁、他最关心什么），然后一步步做完。不用终端的话，看[安装](#安装)里的其他方式。
 
 ---
 
@@ -96,12 +101,12 @@ Claude 会先问你几个问题（听众是谁、他最关心什么），然后�
 
 ## 11 个 skill 详解
 
-`skills/` 下 7 个为本仓库原创，`third_party/` 下 4 个收录自第三方（MIT 许可）。
+`skills/` 下共 11 个：7 个为本仓库原创，4 个收录自第三方（MIT 许可，见[致谢](#第三方-skill-与致谢)）。
 
 ### 总控
 
 #### `report-flow` 汇报总控 · 原创
-- **做什么**：整套流程的入口。先问清 5 件事（听众、他关心什么、形式和时长、年初目标、你最想讲的一件事），再按方法论依次调用下面的 skill
+- **做什么**：整套流程的入口。先问清 5 件事（听众、他关心什么、形式和时长、年初目标、你最想讲的一件事），再按方法论依次使用下面的 skill
 - **你给它**：业绩表 / OKR / 工作记录，任意组合都行
 - **它给你**：上面那 5 样交付物
 - **怎么叫它**：「帮我做年终汇报」「帮我准备述职」
@@ -110,10 +115,11 @@ Claude 会先问你几个问题（听众是谁、他最关心什么），然后�
 ### 汇报前
 
 #### `data-checkup` 数据体检 · 原创
-- **做什么**：自带一个检查脚本，查重复行、漏掉的月份、空值、存成文本的数字、单位突变（比如某个月写成了「元」）、大起大落的月份
+- **做什么**：自带一个 Python 检查脚本，查重复行、漏掉的月份、空值、存成文本的数字、单位突变（比如某个月写成了「元」）、大起大落的月份
 - **你给它**：.csv 或 .xlsx 表格
 - **它给你**：按严重程度排好的问题清单，每条附处理建议；**只报问题不改数据**，你确认后才另存一份清洗版
 - **怎么叫它**：「帮我检查一下这个表」
+- 需要 agent 能运行 Python（缺依赖时运行 `pip install pandas openpyxl`）；不能运行代码的 AI 会按 SKILL.md 里的清单手动检查
 
 ### 6 段结构
 
@@ -122,7 +128,7 @@ Claude 会先问你几个问题（听众是谁、他最关心什么），然后�
 - **它给你**：逐页大纲（标题、要讲的一句话、配什么图、数字出处、讲稿）和「标题串读」
 
 #### `find-conclusions` 找结论 · 原创 · 用于 ② 成果盘点
-- **做什么**：从总量、趋势、结构、效率、异常 5 个方向找 3–5 条结论；所有数字都用代码算；好消息坏消息都找
+- **做什么**：从总量、趋势、结构、效率、异常 5 个方向找 3–5 条结论；数字用代码算；好消息坏消息都找
 - **它给你**：结论清单（每条：一句话、数字、对比基线、计算出处、确定程度）和计算底稿
 
 #### `cn-year-end-review` 年终总结 · 第三方 · 用于 ②④⑥
@@ -175,28 +181,67 @@ Claude 会先问你几个问题（听众是谁、他最关心什么），然后�
 | 要定明年目标 / OKR | `cn-next-year-plan` |
 | 怕上会被问住 | `boss-grill` |
 
+只装其中几个：`npx skills add huaxialucaicaizi/ai-report-skills --skill value-framing --skill boss-grill`
+
 ---
 
 ## 安装
 
-### 网页版 / 桌面版 Claude（不用写代码）
-1. 打开 [`dist/`](dist/)，下载需要的 ZIP（每个 skill 一个文件）
-2. 在 Claude 里打开「设置」，确认「代码执行和文件创建」已开启（数据体检和计算要跑代码）
-3. 进入「自定义 → 技能」（Customize > Skills），点「+」→「创建技能」→「上传技能」，选中 ZIP
-4. 每个 ZIP 重复一次，确认开关都是打开的
-5. 新开一个对话，上传表格，说「帮我做年终汇报」
+按你用的工具，选一种方式。
 
-上传失败的话，检查 ZIP 有没有被解压后重新压缩过：ZIP 里第一层必须是 skill 文件夹本身。
+### 方式 1：一条命令，装到任意 agent（推荐）
+用开源的 [skills 命令行工具](https://skills.sh)，它支持 50 多个 agent，会自动把文件放到对应的目录。需要先装好 [Node.js](https://nodejs.org)。
 
-### Claude Code
 ```bash
-git clone https://github.com/huaxialucaicaizi/ai-report-skills
-cp -r ai-report-skills/skills/* ~/.claude/skills/
-cp -r ai-report-skills/third_party/pm-claude-skills/*/ ~/.claude/skills/
+# 交互式：列出 11 个 skill 和你电脑上的 agent，勾选即可
+npx skills add huaxialucaicaizi/ai-report-skills
+
+# 装到所有 agent、全部 11 个，不再询问
+npx skills add huaxialucaicaizi/ai-report-skills --all
+
+# 只装给某几个 agent（名字见下表「-a 参数」一列），-g 表示装到用户目录、所有项目都能用
+npx skills add huaxialucaicaizi/ai-report-skills -a codex -a cursor -g
 ```
 
-### 其他支持 Skill 的 AI 工具（Codex、Cursor、Gemini CLI 等）
-这些 skill 都是标准的 SKILL.md 格式，把文件夹复制到对应工具的 skills 目录即可，例如 Codex 是 `~/.codex/skills/`。
+### 方式 2：手动复制文件夹
+把仓库下载下来，把 `skills/` 里的文件夹复制到你的 agent 的 skills 目录。「项目目录」只在当前项目生效，「全局目录」所有项目都能用。
+
+```bash
+git clone https://github.com/huaxialucaicaizi/ai-report-skills
+cp -r ai-report-skills/skills/* <下表里的目录>
+```
+
+| Agent | -a 参数 | 项目目录 | 全局目录 |
+| --- | --- | --- | --- |
+| Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `codex` | `.agents/skills/` | `~/.agents/skills/` |
+| Cursor | `cursor` | `.agents/skills/` | `~/.cursor/skills/` |
+| Gemini CLI | `gemini-cli` | `.agents/skills/` | `~/.gemini/skills/` |
+| GitHub Copilot | `github-copilot` | `.agents/skills/` | `~/.copilot/skills/` |
+| OpenCode | `opencode` | `.agents/skills/` | `~/.config/opencode/skills/` |
+| OpenClaw | `openclaw` | `skills/` | `~/.openclaw/skills/` |
+| Kimi Code CLI | `kimi-code-cli` | `.agents/skills/` | `~/.agents/skills/` |
+| Qwen Code | `qwen-code` | `.qwen/skills/` | `~/.qwen/skills/` |
+| Trae / Trae CN | `trae` / `trae-cn` | `.trae/skills/` | `~/.trae/skills/` / `~/.trae-cn/skills/` |
+| Qoder | `qoder` | `.qoder/skills/` | `~/.qoder/skills/` |
+| Windsurf | `windsurf` | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
+| Kiro CLI | `kiro-cli` | `.kiro/skills/` | `~/.kiro/skills/` |
+| Antigravity | `antigravity` | `.agents/skills/` | `~/.gemini/config/skills/` |
+| iFlow CLI | `iflow-cli` | `.iflow/skills/` | `~/.iflow/skills/` |
+
+目录来自 skills 命令行工具的[支持列表](https://github.com/vercel-labs/skills)，各工具更新后可能变化，以它们自己的文档为准。`.agents/skills/` 是多家工具共用的通用目录。
+
+### 方式 3：网页版 / 桌面 App 上传 ZIP
+有的 AI 产品支持在网页或桌面 App 里上传 skill（比如 Claude 的「自定义 → 技能」）。到 [`dist/`](dist/) 下载对应的 ZIP，按该产品的说明上传即可。ZIP 里第一层就是 skill 文件夹本身，不要解压后重新压缩。
+
+### 方式 4：不支持 Skill 的聊天 AI（豆包、DeepSeek、ChatGPT 等网页聊天）
+把 skill 转成一段提示词，贴进对话框再提需求：
+
+```bash
+npx skills use huaxialucaicaizi/ai-report-skills --skill value-framing
+```
+
+不用命令行的话，直接打开 `skills/<skill 名>/SKILL.md`，把全文复制进对话框，开头加一句「请按下面的说明帮我做」。这种方式下 AI 不能运行检查脚本，`data-checkup` 会按清单手动检查。
 
 ---
 
@@ -204,9 +249,9 @@ cp -r ai-report-skills/third_party/pm-claude-skills/*/ ~/.claude/skills/
 
 以「下周给部门负责人做 10 分钟述职」为例：
 
-| 步骤 | 你说 / 你做 | Claude 用的 skill | 你拿到 |
+| 步骤 | 你说 / 你做 | agent 用的 skill | 你拿到 |
 | --- | --- | --- | --- |
-| 1 | 上传业绩表和 OKR，说「帮我做年终汇报」 | `report-flow` | 5 个问题，答完进入下一步 |
+| 1 | 给它业绩表和 OKR，说「帮我做年终汇报」 | `report-flow` | 5 个问题，答完进入下一步 |
 | 2 | 确认体检发现的问题（比如「4 月是导出时漏了」） | `data-checkup` | 体检报告 + 清洗后的表 |
 | 3 | 看一遍结论，补上【待你补充】的原因 | `find-conclusions` → `cn-year-end-review` | 年终总结正文 + 数据来源表 |
 | 4 | 选一个最成功的项目 | `experience-extract` | 一页方法卡 |
@@ -221,17 +266,20 @@ cp -r ai-report-skills/third_party/pm-claude-skills/*/ ~/.claude/skills/
 
 ## 常见问题
 
+**支持哪些 AI？**
+所有支持 Agent Skills 标准的工具都能直接装（见[安装](#安装)里的表）。不支持的聊天 AI，用方式 4 转成提示词也能用，只是不能自动运行检查脚本。
+
 **公司数据能上传吗？**
 先看公司规定，规定不能上传的就不要传。能传的也建议先脱敏：客户名、手机号、员工姓名换成代号。
 
 **它会不会编数字？**
-每个 skill 都写了「不编」的规矩：数字用代码从你的原表算，原因和经历没有就标【待你补充】问你。但 AI 仍可能出错，放进 PPT 的关键数字请自己在原表里再对一遍。
+每个 skill 都写了「不编」的规矩：数字从你的原表算，原因和经历没有就标【待你补充】问你。但 AI 仍可能出错，放进 PPT 的关键数字请自己在原表里再对一遍。
 
 **我不会写代码，能用吗？**
-能。网页版上传 ZIP、上传表格、用中文说话就行，代码由 Claude 在后台运行。
+能。用方式 1 只需要复制一行命令；用方式 3、4 完全不碰命令行。之后都是用中文跟 AI 说话。
 
 **为什么有的 skill 是英文的？**
-`brag-doc` 原作者用英文写的，用中文提问，它也会用中文回答。
+`brag-doc` 原作者用英文写的，用中文提问，AI 也会用中文回答。
 
 **和直接问 AI「帮我写年终总结」有什么区别？**
 直接问，通常会得到一份格式完整、但哪里都对不上你实际情况的模板。这套 skill 会先问清听众、先查数据、每个数字标出处，并且按评审最看重的顺序组织内容。
@@ -242,31 +290,35 @@ cp -r ai-report-skills/third_party/pm-claude-skills/*/ ~/.claude/skills/
 
 ```
 ai-report-skills/
-├── skills/                  # 7 个原创 skill
-│   ├── report-flow/         # 总控
-│   ├── data-checkup/        # 数据体检（含 scripts/checkup.py）
-│   ├── find-conclusions/    # 找结论
-│   ├── story-builder/       # 讲成故事
-│   ├── experience-extract/  # 经验萃取
-│   ├── value-framing/       # 价值包装
-│   └── boss-grill/          # 模拟老板追问
-├── third_party/
-│   └── pm-claude-skills/    # 4 个第三方 skill + LICENSE + NOTICE
-├── dist/                    # 11 个 ZIP，网页版直接上传
-├── examples/                # 示意数据和完整跑通记录
-└── tools/build_zips.py      # 重新打包 ZIP 的脚本
+├── skills/                    # 11 个 skill，每个一个文件夹（SKILL.md + 附件）
+│   ├── report-flow/           # 总控 · 原创
+│   ├── data-checkup/          # 数据体检 · 原创（含 scripts/checkup.py）
+│   ├── find-conclusions/      # 找结论 · 原创
+│   ├── story-builder/         # 讲成故事 · 原创
+│   ├── experience-extract/    # 经验萃取 · 原创
+│   ├── value-framing/         # 价值包装 · 原创
+│   ├── boss-grill/            # 模拟老板追问 · 原创
+│   ├── cn-year-end-review/    # 年终总结 · 第三方（含 LICENSE）
+│   ├── cn-shuzhi-deck/        # 述职 PPT 和讲稿 · 第三方（含 LICENSE）
+│   ├── cn-next-year-plan/     # 明年规划 · 第三方（含 LICENSE）
+│   └── brag-doc/              # 成就日志 · 第三方（含 LICENSE）
+├── dist/                      # 11 个 ZIP，给支持上传的网页版 / App 用
+├── examples/                  # 示意数据和完整跑通记录
+├── tools/build_zips.py        # 重新打包 ZIP 的脚本
+├── THIRD_PARTY_NOTICES.md     # 第三方来源和修改说明
+└── LICENSE
 ```
 
 ---
 
 ## 第三方 skill 与致谢
 
-- `third_party/pm-claude-skills/` 下的 4 个 skill（cn-year-end-review、cn-shuzhi-deck、cn-next-year-plan、brag-doc）来自 [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills)，MIT 许可，版权归原作者 Mohit Aggarwal。本仓库只改了每个文件开头的简介（压到 200 字以内，网页版上传的要求），正文未改动，详见 [NOTICE](third_party/pm-claude-skills/NOTICE.md)
+- `cn-year-end-review`、`cn-shuzhi-deck`、`cn-next-year-plan`、`brag-doc` 来自 [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills)，MIT 许可，版权归原作者 Mohit Aggarwal，许可全文在每个文件夹的 `LICENSE` 里。本仓库只改了每个 SKILL.md 开头的简介（压到 200 字以内，部分网页版上传要求），正文未改动，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - 方法参考：金字塔原理（Barbara Minto）、SCQA、STAR、GAPS、OKR，以及小红书博主珍波椰去冰、彤儿学姐、爱女孩的面条、几口酱聊AI 分享的年终汇报思路
-- 推荐搭配 Claude 官方 Data 插件（在 Claude 插件目录里一键添加），用它的 explore-data 和 validate-data 做数据检查
+- 安装工具：[skills 命令行工具](https://github.com/vercel-labs/skills)（MIT）；格式标准：[Agent Skills](https://agentskills.io)
 
 ## 作者
-华夏路菜菜子（AI 创业者）。欢迎在 Issue 里告诉我你的汇报场景，或者哪一步还不好用。
+华夏路菜菜子（AI 创业者）。欢迎在 Issue 里告诉我你用的是哪个 agent、汇报场景是什么，或者哪一步还不好用。
 
 ## 许可
-`skills/`、`examples/`、`tools/` 为 MIT 许可；`third_party/` 沿用其原许可（MIT）。
+原创部分为 MIT 许可；第三方 skill 沿用其原许可（MIT）。

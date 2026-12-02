@@ -1,6 +1,6 @@
 # 第三方 skill 说明
 
-本目录下 4 个 skill 来自 [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills)（MIT 许可，版权归 Mohit Aggarwal，许可全文见同目录 `LICENSE`）：
+`skills/` 下的 cn-year-end-review、cn-shuzhi-deck、cn-next-year-plan、brag-doc 这 4 个 skill 来自 [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills)（MIT 许可，版权归 Mohit Aggarwal，许可全文见每个 skill 文件夹里的 `LICENSE`）：
 
 | skill | 原路径 |
 | --- | --- |

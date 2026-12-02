@@ -6,7 +6,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 dist = root / "dist"
 dist.mkdir(exist_ok=True)
-dirs = sorted((root / "skills").iterdir()) + sorted(d for d in (root / "third_party").glob("*/*") if d.is_dir())
+dirs = sorted((root / "skills").iterdir())
 for skill in dirs:
     if not (skill / "SKILL.md").exists():
         continue
